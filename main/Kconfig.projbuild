@@ -1,0 +1,34 @@
+menu "Universal Dash board configuration"
+
+choice BOARD_IO_MODE
+    prompt "GPIO19/20 mux mode at application startup"
+    default BOARD_IO_MODE_CAN
+    help
+        GPIO19/20 are shared between native USB D-/D+ and the onboard CAN
+        transceiver. Select only one function for application runtime.
+
+config BOARD_IO_MODE_CAN
+    bool "CAN mode (EXIO5 high)"
+
+config BOARD_IO_MODE_USB
+    bool "USB mode (EXIO5 low)"
+
+endchoice
+
+config BOARD_I2C_FREQUENCY_HZ
+    int "I2C clock for CH422G"
+    range 10000 400000
+    default 100000
+    help
+        Initial firmware setting for the shared I2C bus on GPIO8/9.
+
+config BOARD_CAN_TERMINATION_JUMPER_ENABLED
+    bool "Document physical CAN termination jumper as enabled"
+    default y
+    help
+        Documentation/logging choice only. This setting does not switch the
+        onboard 120-ohm resistor. The Waveshare board documentation describes
+        the CAN termination as connected by default; disable this setting if
+        the physical jumper is set to NC or otherwise disconnected.
+
+endmenu
